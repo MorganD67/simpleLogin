@@ -34,19 +34,21 @@ Un sistema de autenticación completo con CRUD de usuarios, construido con HTML,
 
 ## 📁 Estructura del proyecto
 
+```
 simpleLogin/
-├── backend/
-│   ├── routes/
-│   │   └── auth.js       # Rutas del CRUD y autenticación
-│   ├── db.js             # Conexión a MySQL
-│   ├── server.js         # Servidor Express
-│   ├── .env.example      # Variables de entorno (ejemplo)
-│   └── package.json
-├── frontend/
-│   ├── index.html        # Estructura HTML
-│   ├── style.css         # Estilos
-│   └── app.js            # Lógica del frontend
-└── .gitignore
+├── 📂 backend/
+│   ├── 📂 routes/
+│   │   └── 📄 auth.js       
+│   ├── 📄 db.js             
+│   ├── 📄 server.js         
+│   ├── 📄 .env.example      
+│   └── 📄 package.json
+├── 📂 frontend/
+│   ├── 📄 index.html        
+│   ├── 🎨 style.css         
+│   └── 📄 app.js            
+└── 📄 .gitignore
+```
 
 ---
 
