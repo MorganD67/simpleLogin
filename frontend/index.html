@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi App</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+    <div id="app" style="width:100%;display:flex;flex-direction:column;align-items:center">
+
+    <div id="login-screen" class="screen active">
+        <div class="auth-wrap">
+        <div class="auth-panel">
+            <div class="panel-star">✳</div>
+            <div class="panel-text">
+            <div class="panel-hint">Puedes fácilmente</div>
+            <div class="panel-title">Acceder a tu hub personal para claridad y productividad</div>
+            </div>
+        </div>
+        <div class="auth-form-area">
+            <div class="form-icon">✳</div>
+            <div class="form-title">Iniciar sesión</div>
+            <div class="form-sub">Accede a tus tareas, notas y proyectos en cualquier lugar.</div>
+            <div id="login-msg" class="msg"></div>
+            <div class="field"><label>Tu correo</label><input type="email" id="l-email" placeholder="correo@ejemplo.com"></div>
+            <div class="field"><label>Contraseña</label><div class="field-pass"><input type="password" id="l-pass" placeholder="••••••••••"><button class="eye-btn" onclick="togglePass('l-pass',this)" tabindex="-1">👁</button></div></div>
+            <button class="btn-primary" onclick="doLogin()">Entrar</button>
+            <div class="divider">o continúa con</div>
+            <div class="social-row">
+            <button class="btn-social">Be</button>
+            <button class="btn-social">G</button>
+            <button class="btn-social">f</button>
+            </div>
+            <div class="form-footer">¿No tienes cuenta? <button class="link-btn" onclick="showScreen('register')">Regístrate</button></div>
+        </div>
+        </div>
+    </div>
+
+    <div id="register-screen" class="screen">
+        <div class="auth-wrap">
+        <div class="auth-panel">
+            <div class="panel-star">✳</div>
+            <div class="panel-text">
+            <div class="panel-hint">Comienza hoy</div>
+            <div class="panel-title">Crea tu cuenta y empieza a organizar todo en un solo lugar</div>
+            </div>
+        </div>
+        <div class="auth-form-area">
+            <div class="form-icon">✳</div>
+            <div class="form-title">Crear cuenta</div>
+            <div class="form-sub">Accede a tus tareas, notas y proyectos en cualquier lugar.</div>
+            <div id="reg-msg" class="msg"></div>
+            <div class="field field-row">
+            <div><label>Nombre</label><input type="text" id="r-name" placeholder="Juan"></div>
+            <div><label>Apellido</label><input type="text" id="r-lastname" placeholder="Pérez"></div>
+            </div>
+            <div class="field"><label>Tu correo</label><input type="email" id="r-email" placeholder="correo@ejemplo.com"></div>
+            <div class="field"><label>Contraseña</label><div class="field-pass"><input type="password" id="r-pass" placeholder="Mínimo 6 caracteres"><button class="eye-btn" onclick="togglePass('r-pass',this)" tabindex="-1">👁</button></div></div>
+            <button class="btn-primary" onclick="doRegister()">Comenzar</button>
+            <div class="divider">o continúa con</div>
+            <div class="social-row">
+            <button class="btn-social">Be</button>
+            <button class="btn-social">G</button>
+            <button class="btn-social">f</button>
+            </div>
+            <div class="form-footer">¿Ya tienes cuenta? <button class="link-btn" onclick="showScreen('login')">Inicia sesión</button></div>
+        </div>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen">
+        <div class="crud-wrap">
+        <div class="crud-header">
+            <div>
+            <div class="crud-title">Panel de Administración</div>
+            <div class="crud-user" id="dash-user">Bienvenido</div>
+            </div>
+            <button class="btn-logout" onclick="doLogout()">Cerrar sesión</button>
+        </div>
+        <div class="crud-tabs">
+            <button class="tab active" onclick="showTab('users')">Usuarios</button>
+            <button class="tab" onclick="showTab('create')">Agregar</button>
+            <button class="tab" onclick="showTab('profile')">Mi Perfil</button>
+        </div>
+        <div id="tab-users" class="crud-panel active">
+            <div id="edit-area"></div>
+            <div id="user-list" class="user-grid"></div>
+        </div>
+        <div id="tab-create" class="crud-panel">
+            <div class="create-form">
+            <h3>Agregar nuevo usuario</h3>
+            <div id="create-msg" class="msg"></div>
+            <div class="cf-grid">
+                <div class="cf-field"><label>Nombre</label><input type="text" id="c-name" placeholder="Nombre"></div>
+                <div class="cf-field"><label>Apellido</label><input type="text" id="c-last" placeholder="Apellido"></div>
+                <div class="cf-field"><label>Correo</label><input type="email" id="c-email" placeholder="correo@ejemplo.com"></div>
+                <div class="cf-field"><label>Contraseña</label><input type="password" id="c-pass" placeholder="••••••"></div>
+            </div>
+            <button class="btn-create" onclick="createUser()">Crear usuario</button>
+            </div>
+        </div>
+        <div id="tab-profile" class="crud-panel">
+            <div class="profile-card">
+            <div class="profile-top">
+                <div class="profile-avatar" id="profile-av">U</div>
+                <div>
+                <div class="profile-name" id="profile-name">Usuario</div>
+                <div class="profile-role">Administrador</div>
+                </div>
+            </div>
+            <div id="profile-msg" class="msg"></div>
+            <div class="pf-grid">
+                <div class="pf-field"><label>Nombre completo</label><input type="text" id="p-name"></div>
+                <div class="pf-field"><label>Correo</label><input type="email" id="p-email"></div>
+                <div class="pf-field"><label>Nueva contraseña (opcional)</label><input type="password" id="p-pass" placeholder="Dejar vacío para no cambiar"></div>
+            </div>
+            <button class="btn-save" onclick="saveProfile()">Guardar cambios</button>
+            </div>
+        </div>
+        </div>
+    </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
